@@ -1,0 +1,70 @@
+<main class="grid min-h-screen bg-white font-mono lg:grid-cols-2">
+    <!-- Brand panel (Figma: Overlay + Panel/Info) -->
+    <section class="relative hidden overflow-hidden lg:block" aria-label="Exam App overview">
+      <!-- Overlay blobs (Figma: Ellipse 11 / Ellipse 12) -->
+      <div class="absolute left-[385px] top-[110px] size-[402px] rounded-full bg-blue-400" aria-hidden="true"></div>
+      <div class="absolute left-[14px] top-[727px] size-[402px] rounded-full bg-blue-400" aria-hidden="true"></div>
+  
+      <div class="relative flex min-h-screen flex-col items-center bg-blue-50/75 px-6 py-[116px] backdrop-blur-[100px]">
+        <div class="flex w-full max-w-[458px] flex-1 flex-col">
+          <div class="flex items-center gap-2.5 text-blue-600">
+            <lucide-icon name="folder-code" [size]="40" />
+            <span class="text-xl font-semibold">Exam App</span>
+          </div>
+  
+          <div class="flex flex-1 flex-col justify-center gap-[60px]">
+            <h2 class="font-sans text-[30px] font-bold text-gray-800">
+              Empower your learning journey with our smart exam platform.
+            </h2>
+  
+            <ul class="flex flex-col gap-9">
+              <!-- Feature 1 -->
+              <li class="flex items-start gap-5">
+                <span class="flex size-9 shrink-0 items-center justify-center border-[1.5px] border-blue-600 text-blue-600">
+                  <lucide-icon name="brain" [size]="24" />
+                </span>
+  
+                <div class="flex min-w-0 flex-1 flex-col gap-2.5">
+                  <h3 class="text-xl font-semibold text-blue-600">Tailored Diplomas</h3>
+                  <p class="text-base text-gray-700">
+                    Choose from specialized tracks like Frontend, Backend, and Mobile Development.
+                  </p>
+                </div>
+              </li>
+  
+              <!-- Feature 2 -->
+              <li class="flex items-start gap-5">
+                <span class="flex size-9 shrink-0 items-center justify-center border-[1.5px] border-blue-600 text-blue-600">
+                  <lucide-icon name="book-open-check" [size]="24" />
+                </span>
+  
+                <div class="flex min-w-0 flex-1 flex-col gap-2.5">
+                  <h3 class="text-xl font-semibold text-blue-600">Focused Exams</h3>
+                  <p class="text-base text-gray-700">
+                    Access topic-specific tests including HTML, CSS, JavaScript, and more.
+                  </p>
+                </div>
+              </li>
+  
+              <!-- Feature 3 -->
+              <li class="flex items-start gap-5">
+                <span class="flex size-9 shrink-0 items-center justify-center border-[1.5px] border-blue-600 text-blue-600">
+                  <lucide-icon name="rectangle-ellipsis" [size]="24" />
+                </span>
+  
+                <div class="flex min-w-0 flex-1 flex-col gap-2.5">
+                  <h3 class="text-xl font-semibold text-blue-600">Smart Multi-Step Forms</h3>
+                  <p class="text-base text-gray-700">
+                    Choose from specialized tracks like Frontend, Backend, and Mobile Development.
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div>
+        <router-outlet />
+      </div>
+</main>

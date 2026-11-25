@@ -1,0 +1,145 @@
+<section class="flex min-h-screen items-center justify-center px-6 py-12">
+  <form
+    class="flex w-full max-w-[452px] flex-col gap-4"
+    [formGroup]="loginForm"
+    (ngSubmit)="submit()"
+    novalidate
+  >
+    @let usernameCtrl = loginForm.controls['username']; @let usernameInvalid =
+    usernameCtrl.invalid && usernameCtrl.touched; @let passwordCtrl =
+    loginForm.controls['password']; @let passwordInvalid = passwordCtrl.invalid
+    && passwordCtrl.touched;
+
+    <h1 class="pb-6 font-sans text-[30px] font-bold text-gray-800">Login</h1>
+
+    <!-- username -->
+    <div class="flex flex-col">
+      <label for="username" class="h-[27px] text-base font-medium text-gray-800"
+        >username</label
+      >
+      <input
+        pInputText
+        id="username"
+        type="text"
+        formControlName="username"
+        autocomplete="username"
+        placeholder="username"
+        class="h-[46px] w-full rounded-none border bg-white p-2.5 font-mono text-sm text-gray-800 shadow-none placeholder:text-gray-400 focus:outline-none focus:ring-0"
+        [class]="usernameInvalid ? 'border-red-600' : 'border-gray-200 focus:border-blue-600'"
+        [attr.aria-invalid]="usernameInvalid"
+        [attr.aria-describedby]="usernameInvalid ? 'username-error' : null"
+      />
+      @if (usernameInvalid && usernameCtrl.hasError('required')) {
+      <p
+        id="username-error"
+        class="flex min-h-[22px] items-end text-sm text-red-600"
+      >
+        Your username is required
+      </p>
+      }
+    </div>
+
+    <!-- Password -->
+    <div class="flex flex-col items-end gap-2.5">
+      <div class="flex w-full flex-col">
+        <label
+          for="password"
+          class="h-[27px] text-base font-medium text-gray-800"
+          >password</label
+        >
+        <div class="relative">
+          <input
+            pInputText
+            id="password"
+            formControlName="password"
+            autocomplete="current-password"
+            placeholder="********"
+            [type]="showPassword() ? 'text' : 'password'"
+            class="h-[46px] w-full rounded-none border bg-white p-2.5 pr-10 font-mono text-sm text-gray-800 shadow-none placeholder:text-gray-400 focus:outline-none focus:ring-0"
+            [class]="passwordInvalid ? 'border-red-600' : 'border-gray-200 focus:border-blue-600'"
+            [attr.aria-invalid]="passwordInvalid"
+            [attr.aria-describedby]="passwordInvalid ? 'password-error' : null"
+          />
+          <button
+            type="button"
+            class="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer text-gray-400 hover:text-gray-500"
+            [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+            [attr.aria-pressed]="showPassword()"
+            (click)="togglePassword()"
+          >
+            <lucide-icon
+              [name]="showPassword() ? 'eye' : 'eye-off'"
+              [size]="18"
+            />
+          </button>
+        </div>
+        @if (passwordInvalid && passwordCtrl.hasError('required')) {
+        <p
+          id="password-error"
+          class="flex min-h-[22px] items-end text-sm text-red-600"
+        >
+          Your password is required
+        </p>
+        } @else if (passwordInvalid && passwordCtrl.hasError('pattern')) {
+        <p
+          id="password-error"
+          class="flex min-h-[22px] items-end text-sm text-red-600"
+        >
+          Min 8 chars with upper, lower, number &amp; symbol
+        </p>
+        }
+      </div>
+
+      <a
+        routerLink="/forgotPassword"
+        class="text-sm font-medium text-blue-600 hover:underline"
+      >
+        Forgot your password?
+      </a>
+    </div>
+
+    <!-- Footer -->
+    <div class="flex flex-col items-center gap-9 pt-6 font-mono">
+      @if (serverError(); as message) {
+      <div
+        role="alert"
+        class="relative flex w-full items-center justify-center border border-[#dc2626] bg-[#fef2f2] p-2.5 text-sm leading-[normal] text-[#dc2626]"
+      >
+        <span
+          class="absolute left-1/2 top-0 flex -translate-x-1/2 -translate-y-1/2"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="10" fill="white" />
+            <path d="m15 9-6 6" />
+            <path d="m9 9 6 6" />
+          </svg>
+        </span>
+        <span>{{ message }}</span>
+      </div>
+      }
+
+      <button
+        pButton
+        type="submit"
+        [label]="loading() ? 'Logging in...' : 'Login'"
+        [disabled]="loading()"
+        class="h-[46px] w-full cursor-pointer rounded-none border-0 bg-[#155dfc] font-mono text-sm font-medium text-white shadow-none hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+      ></button>
+      <p class="text-sm font-medium text-[#6b7280]">
+        Don’t have an account?
+        <a routerLink="/registerEmail" class="text-[#155dfc]">Create yours</a>
+      </p>
+    </div>
+  </form>
+</section>
