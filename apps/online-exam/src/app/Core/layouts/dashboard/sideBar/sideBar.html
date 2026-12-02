@@ -1,0 +1,106 @@
+<aside class="flex w-[362px] flex-col gap-[60px] overflow-clip bg-blue-50 p-10">
+  <div class="flex flex-col gap-2.5">
+    <img src="images/Final Logo 1.png" alt="Elevate" class="h-[37px] w-[192px] object-contain" />
+ 
+    <div class="flex items-center gap-2.5 text-blue-600">
+      <!-- Lucide "folder-code" geometry, with the folder drawn first so the white <> sits on top of the blue fill -->
+      <svg
+        viewBox="0 0 24 24"
+        class="size-[30px] shrink-0 fill-none stroke-2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          class="fill-blue-600 stroke-blue-600"
+          d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"
+        />
+        <path class="stroke-white" d="M10 10.5 8 13l2 2.5" />
+        <path class="stroke-white" d="m14 10.5 2 2.5-2 2.5" />
+      </svg>
+      <span class="text-xl font-semibold">Exam App</span>
+    </div>
+  </div>
+
+  
+
+  <nav class="flex min-h-0 flex-1 flex-col justify-between">
+    <ul class="flex flex-col gap-2.5">
+      @for (link of links; track link.path) {
+        <li>
+          <a
+            [routerLink]="link.path"
+            routerLinkActive
+            ariaCurrentWhenActive="page"
+            class="flex items-center gap-2.5 border border-transparent p-[15px] text-base text-gray-500 aria-[current=page]:border-blue-500 aria-[current=page]:bg-blue-100 aria-[current=page]:text-blue-600"
+          >
+            <lucide-icon [name]="link.icon" [size]="24" />
+            {{ link.label }}
+          </a>
+        </li>
+      }
+    </ul>
+
+    <!-- User + 3-dots menu -->
+    <div class="relative flex items-center justify-between gap-2" (keydown.escape)="menuOpen.set(false)">
+      <div class="flex min-w-0 items-center gap-2.5">
+        <img
+          [src]="user.avatar"
+          alt=""
+          class="size-[54px] shrink-0 border border-blue-600 bg-white object-cover"
+        />
+        <div class="flex min-w-0 flex-col">
+          <p class="truncate text-base font-medium text-blue-600">{{ user.firstName }}</p>
+          <p class="truncate text-sm text-gray-500">{{ user.email }}</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="flex size-7 shrink-0 items-center justify-center text-gray-500 hover:bg-blue-100"
+        aria-label="User menu"
+        aria-haspopup="menu"
+        [attr.aria-expanded]="menuOpen()"
+        (click)="menuOpen.set(!menuOpen())"
+      >
+        <lucide-icon name="ellipsis-vertical" [size]="18" />
+      </button>
+
+      @if (menuOpen()) {
+        <!-- Click-outside backdrop -->
+        <div class="fixed inset-0 z-10" aria-hidden="true" (click)="menuOpen.set(false)"></div>
+
+        <!-- Opens upward because the trigger sits at the bottom of the sidebar -->
+        <div role="menu" class="absolute right-0 bottom-full z-20 mb-2 w-[263px] bg-white shadow-lg">
+          <button
+            type="button"
+            role="menuitem"
+            class="flex w-full items-start gap-1.5 border-b border-gray-100 p-4 text-left text-sm text-gray-800 hover:bg-gray-50"
+            (click)="menuOpen.set(false)"
+          >
+            <lucide-icon name="user-round" [size]="18" class="text-gray-400" />
+            Account
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            class="flex w-full items-start gap-1.5 border-b border-gray-100 p-4 text-left text-sm text-gray-800 hover:bg-gray-50"
+            (click)="menuOpen.set(false)"
+          >
+            <lucide-icon name="bolt" [size]="18" class="text-gray-400" />
+            Dashboard
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            class="flex w-full items-start gap-1.5 p-4 text-left text-sm text-red-600 hover:bg-gray-50"
+            (click)="menuOpen.set(false)"
+          >
+            <lucide-icon name="log-out" [size]="18" class="text-red-400" />
+            Logout
+          </button>
+        </div>
+      }
+    </div>
+  </nav>
+</aside>

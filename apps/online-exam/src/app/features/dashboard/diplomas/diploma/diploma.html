@@ -1,0 +1,50 @@
+<section class="flex flex-col">
+    <nav aria-label="Breadcrumb" class="sticky top-0 z-10 bg-white p-4 text-sm text-gray-400">
+      Diplomas
+    </nav>
+  
+    <div class="flex flex-col gap-6 p-6">
+      <app-heading-page heading="Diplomas" icon="graduation-cap" />
+  
+      <div class="grid grid-cols-[repeat(auto-fill,minmax(336px,1fr))] gap-2.5">
+        @for (diploma of diplomas(); track diploma.id) {
+          <app-diploma-card [diploma]="diploma" />
+        }
+      
+        @if (loading() && diplomas().length === 0) {
+          @for (s of skeletons; track s) {
+            <div class="h-[448px] animate-pulse bg-gray-200"></div>
+          }
+        }
+      </div>
+      
+      @if (isEmpty()) {
+        <p class="p-6 text-center text-gray-600">No diplomas available yet.</p>
+      }
+      
+      @if (error(); as message) {
+        <div class="flex flex-col items-center gap-2 p-4 text-center">
+          <p class="text-red-600">{{ message }}</p>
+          <button type="button" class="text-blue-600 underline" (click)="retry()">Retry</button>
+        </div>
+      }
+      
+      @if (hasMore() && !error()) {
+        <footer class="flex justify-center p-2.5">
+          <button
+            type="button"
+            class="flex flex-col items-center gap-1 text-base text-gray-600 disabled:opacity-50"
+            [disabled]="loading()"
+            (click)="loadMore()"
+          >
+            <span>{{ loading() ? 'Loading...' : 'Scroll to view more' }}</span>
+            <lucide-icon
+              [name]="loading() ? 'loader-circle' : 'chevron-down'"
+              [class.animate-spin]="loading()"
+              [size]="18"
+            />
+          </button>
+        </footer>
+      }
+    </div>
+  </section>

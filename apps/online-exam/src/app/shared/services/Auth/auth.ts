@@ -5,6 +5,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Login } from '../../../Core/models/Login/login';
 import { ConfirmEmail } from '../../../Core/models/register/confirm-email';
+import { LoginResponse } from '../../../Core/models/Login/login-payload';
 
 
 @Injectable({
@@ -14,8 +15,9 @@ export class Auth {
 
   private readonly httpClient = inject(HttpClient);
   private readonly apiUrl = inject(API_URL);
-  login(data: Login): Observable<any> {
-    return this.httpClient.post(`${this.apiUrl}auth/login`, data);
+
+  login(data: Login): Observable<LoginResponse> {
+    return this.httpClient.post<LoginResponse>(`${this.apiUrl}auth/login`, data);
   }
   register(data: Register): Observable<any> {
     return this.httpClient.post(`${this.apiUrl}auth/register`, data);

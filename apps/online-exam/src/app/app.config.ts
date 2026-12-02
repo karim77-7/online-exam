@@ -7,7 +7,7 @@ import {
   InjectionToken,
 } from '@angular/core';
 
-import { provideRouter } from '@angular/router';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeuix/themes/aura';
 
@@ -18,24 +18,37 @@ import {
   Brain,
   Eye,
   EyeOff,
+  RotateCcw, 
+  FolderSearch,
   FolderCode,
   RectangleEllipsis,
   ChevronRight,
   LoaderCircle,
   CircleAlert,
-  MoveLeft
-  
+  MoveLeft,
+  GraduationCap,
+  UserRound,
+  EllipsisVertical,
+  Bolt,
+  LogOut,
+  ChevronDown,
+  ChevronLeft,
+  CircleQuestionMark,
+  Timer,
+  MoveRight,
+  CircleHelp
 } from 'lucide-angular';
 
 import { appRoutes } from './app.routes';
-import { provideHttpClient, withFetch } from '@angular/common/http';
+import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
+import { authInterceptorInterceptor } from './Core/interceptors/auth-interceptors/auth-interceptor-interceptor';
 export const API_URL = new InjectionToken<string>('API_URL');
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter(appRoutes),
+    provideRouter(appRoutes , withComponentInputBinding()),
 
     providePrimeNG({
       theme: {
@@ -52,6 +65,8 @@ export const appConfig: ApplicationConfig = {
     importProvidersFrom(
       LucideAngularModule.pick({
         BookOpenCheck,
+        RotateCcw, 
+        FolderSearch,
         Brain,
         Eye,
         EyeOff,
@@ -60,11 +75,25 @@ export const appConfig: ApplicationConfig = {
         ChevronRight,
         LoaderCircle,
         CircleAlert,
-        MoveLeft
+        MoveLeft,
+        GraduationCap,
+        UserRound,
+        EllipsisVertical,
+        Bolt,
+        LogOut,
+        ChevronLeft,
+    CircleQuestionMark,
+    Timer,
+    MoveRight,
+        ChevronDown,
+        CircleHelp
       })
     ),
-    provideHttpClient(withFetch()),
+    provideHttpClient(withFetch() , withInterceptors([authInterceptorInterceptor])),
     { provide: API_URL, useValue: 'https://exam-app.elevate-bootcamp.cloud/api/' },
     
+
   ],
 };
+
+

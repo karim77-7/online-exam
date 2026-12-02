@@ -63,7 +63,7 @@ export class LoginComponent implements OnInit {
       exhaustMap((credentials) =>
         this.auth.login(credentials).pipe(
           tap((res: any) => {
-            localStorage.setItem('token', res.token);
+            localStorage.setItem('token', res.payload.token);
             this.router.navigateByUrl('/dashboard');
           }),
           map(() => null),

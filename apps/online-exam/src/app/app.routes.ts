@@ -10,9 +10,37 @@ import { VerifiyForgot } from './Core/auth/register/verifiyForgot/verifiyForgot'
 import { AuthLayout } from './Core/layouts/auth-layouts/auth-layout';
 import { registerGuard } from './Core/guards/register-guard';
 import { forgotGuard } from './Core/guards/forgot-guard';
+import { DashboardLayout } from './Core/layouts/dashboard/dashboardLayout/dashboardLayout';
+import { Diploma } from './features/dashboard/diplomas/diploma/diploma';
+import { Exam } from './features/dashboard/exams/exam/exam';
+import { loginGuard } from './Core/guards/login-guard';
+import { QuestionPage } from './features/dashboard/Questions/questionPage/questionPage';
+import { AnswerPage } from './features/dashboard/Answers/AnswerPage/AnswerPage'; 
 
 export const appRoutes: Routes = [
   {
+    path: 'dashboard',
+    component: DashboardLayout,
+    canActivate: [loginGuard],
+    children: [
+      { path: '', redirectTo: 'diplomas', pathMatch: 'full' },
+      { path: 'diplomas', component: Diploma },
+      { path: 'diplomas/:id/exams', component: Exam },
+      {
+        path: 'diplomas/:diplomaId/exams/:examId/questions',
+        component: QuestionPage,
+      },
+    
+      {
+        path: 'diplomas/:diplomaId/exams/:examId/results/:submissionId',
+        component: AnswerPage,
+      },
+    ],
+  },
+  {
+
+    
+    
     path: '',
     component: AuthLayout,
     children: [
