@@ -1,0 +1,46 @@
+<article
+  class="group relative flex items-center gap-4 border border-transparent bg-blue-50 p-4 hover:border-dashed hover:border-blue-200"
+>
+  <div class="flex size-[100px] shrink-0 items-center justify-center border border-blue-300 bg-blue-100">
+    <img [src]="exam().image" [alt]="exam().title" class="size-[74px] object-contain" />
+  </div>
+
+  <div class="flex min-w-0 flex-1 flex-col gap-1.5">
+    <div class="flex items-center justify-between gap-4">
+      <h3 class="text-xl font-semibold text-blue-600">{{ exam().title }}</h3>
+
+      <div class="flex shrink-0 items-stretch gap-1.5 text-sm text-gray-800">
+        <span class="flex items-center gap-1.5">
+          <lucide-icon name="circle-question-mark" [size]="18" />
+          {{ exam().questionsCount }} Questions
+        </span>
+        <span class="border-l border-slate-300"></span>
+        <span class="flex items-center gap-1.5">
+          <lucide-icon name="timer" [size]="18" />
+          {{ exam().duration }} minutes
+        </span>
+      </div>
+    </div>
+
+    <p class="text-sm text-gray-500">{{ text() }}@if (isLong()) {<button
+      type="button"
+      class="font-semibold text-gray-800"
+      (click)="toggle()"
+    >{{ expanded() ? 'See Less' : 'See More' }}</button>}</p>
+  </div>
+
+  <a
+  [routerLink]="[
+    '/dashboard/diplomas',
+    diplomaId(),
+    'exams',
+    exam().id,
+    'questions'
+  ]"
+  [queryParams]="{ examTitle: exam().title }"
+  class="absolute right-[9.5px] bottom-[9.5px] flex items-center gap-2.5 bg-blue-600 px-4 py-1.5 text-sm text-white opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+>
+  START
+  <lucide-icon name="move-right" [size]="18" />
+</a>
+</article>

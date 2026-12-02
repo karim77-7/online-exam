@@ -1,0 +1,15 @@
+<article [routerLink]="['/dashboard/diplomas', diploma().id, 'exams']"  class="group relative flex aspect-3/4 flex-col justify-end overflow-hidden bg-slate-900 p-2.5">
+  <img
+    [src]="diploma().image"
+    [alt]="diploma().title"
+    loading="lazy"
+    class="absolute inset-0 size-full object-cover"
+  />
+
+  <div class="relative flex w-full flex-col gap-1 bg-blue-600/75 p-4 text-white backdrop-blur-[6px]">
+    <h3 class="truncate text-xl font-semibold">{{ diploma().title }}</h3>
+    <p class="line-clamp-2 min-h-10 text-sm opacity-80 group-hover:line-clamp-none">
+      {{ diploma().description }}
+    </p>
+  </div>
+</article>

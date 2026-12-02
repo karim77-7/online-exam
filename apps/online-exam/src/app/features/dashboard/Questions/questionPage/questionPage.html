@@ -1,0 +1,117 @@
+
+<section class="flex flex-col">
+  <!-- Breadcrumb -->
+  <nav
+    aria-label="Breadcrumb"
+    class="sticky top-0 z-10 bg-white p-4 text-sm text-gray-400"
+  >
+    <a routerLink="/dashboard/diplomas">Diplomas</a>
+    /
+    {{ diplomaTitle() }}
+    /
+    <span class="text-blue-600">{{ examTitle() }}</span>
+  </nav>
+
+  <div class="flex flex-col gap-6 p-6">
+
+    <!-- Heading -->
+    <div class="flex gap-2.5">
+      <a
+        [routerLink]="['/dashboard/diplomas', diplomaId(), 'exams']"
+        aria-label="Back"
+        class="flex w-[38px] items-center justify-center self-stretch border border-blue-600 bg-white text-blue-600"
+      >
+        <lucide-icon name="chevron-left" [size]="24" />
+      </a>
+
+      <app-heading-page
+        class="block flex-1"
+        [heading]="examTitle() + ' Questions'"
+        icon="circle-help"
+      />
+    </div>
+
+    <!-- Questions Container -->
+    <div class="flex flex-col gap-4 bg-white p-6">
+
+      @if (store.loading()) {
+        <p class="p-6 text-gray-500">Loading...</p>
+      } @else if (store.error()) {
+        <p class="p-6 text-red-600">{{ store.error() }}</p>
+      } @else if (store.current(); as question) {
+
+        <!-- Progress Header -->
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-start justify-between">
+            <span class="text-base text-gray-800">
+              {{ diplomaTitle() }} - {{ examTitle() }}
+            </span>
+
+            <span class="text-sm text-gray-500">
+              Question
+              <span class="font-bold text-blue-600">
+                {{ store.currentIndex() + 1 }}
+              </span>
+              of {{ store.total() }}
+            </span>
+          </div>
+
+          <!-- Progress -->
+          <div class="flex h-4 w-full bg-blue-50">
+            <div
+              class="h-full bg-blue-600 transition-all duration-300"
+              [style.width.%]="store.progress()"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Question -->
+        <h2 class="pt-6 text-2xl font-semibold text-blue-600">
+          {{ question.text }}
+        </h2>
+
+        <!-- Answers -->
+        <div class="flex flex-col gap-2.5" role="radiogroup">
+          @for (answer of question.answers; track answer.id) {
+            <label
+              class="flex cursor-pointer items-center gap-2.5 bg-gray-50 p-4 text-sm text-gray-800 hover:bg-gray-100"
+            >
+              <input
+                type="radio"
+                [name]="question.id"
+                class="size-4 shrink-0 cursor-pointer appearance-none rounded-full border border-gray-400 checked:border-blue-600 checked:bg-blue-600 checked:ring-[3px] checked:ring-white checked:ring-inset"
+                [checked]="store.selectedAnswerId() === answer.id"
+                (change)="store.select(question.id, answer.id)"
+              />
+
+              {{ answer.text }}
+            </label>
+          }
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex items-center gap-4 pt-6">
+          <button
+            type="button"
+            class="flex h-[46px] flex-1 items-center justify-center gap-2.5 bg-gray-200 text-sm font-medium text-gray-800 enabled:hover:bg-gray-300 disabled:cursor-not-allowed disabled:text-gray-400"
+            [disabled]="store.isFirst()"
+            (click)="store.previous()"
+          >
+            <lucide-icon name="chevron-left" class="size-[18px]" />
+            Previous
+          </button>
+
+          <button
+          type="button"
+          class="flex h-[46px] flex-1 items-center justify-center gap-2.5 bg-blue-600 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+          [disabled]="store.submitting()"
+          (click)="store.isLast() ? store.submit(diplomaId()) : store.next()"
+        >
+          {{ store.isLast() ? 'Finish' : 'Next' }}
+          <lucide-icon name="chevron-right" class="size-[18px]" />
+        </button>
+        </div>
+      }
+    </div>
+  </div>
+</section>

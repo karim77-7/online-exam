@@ -1,0 +1,180 @@
+
+  <!-- Form panel -->
+  <section class="flex min-h-screen items-center justify-center px-6 py-12">
+    <form class="flex w-full max-w-[452px] flex-col gap-4" [formGroup]="userInfoForm" (ngSubmit)="next()" novalidate>
+    
+      @let firstNameCtrl = userInfoForm.controls.firstName;
+      @let firstNameInvalid = firstNameCtrl.invalid && firstNameCtrl.touched;
+      @let lastNameCtrl = userInfoForm.controls.lastName;
+      @let lastNameInvalid = lastNameCtrl.invalid && lastNameCtrl.touched;
+      @let usernameCtrl = userInfoForm.controls.username;
+      @let usernameInvalid = usernameCtrl.invalid && usernameCtrl.touched;
+      @let phoneCtrl = userInfoForm.controls.phone;
+      @let phoneInvalid = phoneCtrl.invalid && phoneCtrl.touched;
+
+      <header class="flex flex-col gap-2.5">
+        <!-- Progress: step 3 of 4 -->
+        <div class="flex items-center gap-1.5 py-2.5" role="img" aria-label="Step 3 of 4">
+          <span class="flex size-3.5 items-center justify-center">
+            <span class="size-2.5 rotate-45 bg-[#155dfc]"></span>
+          </span>
+          <span class="h-0 min-w-px flex-1 border-t border-[#155dfc]"></span>
+          <span class="flex size-3.5 items-center justify-center">
+            <span class="size-2.5 rotate-45 bg-[#155dfc]"></span>
+          </span>
+          <span class="h-0 min-w-px flex-1 border-t border-[#155dfc]"></span>
+          <span class="relative flex size-3.5 items-center justify-center">
+            <span class="absolute size-[21px] rotate-45 bg-[#dbeafe]"></span>
+            <span class="relative size-2.5 rotate-45 bg-[#155dfc]"></span>
+          </span>
+          <span class="h-0 min-w-px flex-1 border-t border-dashed border-[#155dfc]"></span>
+          <span class="flex size-3.5 items-center justify-center">
+            <span class="size-2.5 rotate-45 border border-[#155dfc] bg-[#eff6ff]"></span>
+          </span>
+        </div>
+        <h1 class="font-sans text-[30px] font-bold text-[#1f2937]">Create Account</h1>
+      </header>
+
+      <h2 class="font-sans text-2xl font-bold text-[#155dfc]">Tell us more about you</h2>
+
+      <div class="flex flex-col items-center gap-4 py-4">
+        <!-- Name -->
+        <div class="flex w-full gap-2.5">
+          <div class="flex min-w-0 flex-1 flex-col">
+            <label for="firstName" class="h-[27px] text-base font-medium text-[#1f2937]">
+              First name<span class="text-red-600">*</span>
+            </label>
+            <input
+              id="firstName"
+              type="text"
+              formControlName="firstName"
+              autocomplete="given-name"
+              placeholder="Ahmed"
+              class="h-[46px] w-full rounded-none border bg-white p-2.5 font-mono text-sm text-[#1f2937] outline-none placeholder:text-gray-400"
+              [class]="firstNameInvalid ? 'border-red-600' : 'border-gray-200 focus:border-blue-600'"
+              [attr.aria-invalid]="firstNameInvalid"
+              [attr.aria-describedby]="firstNameInvalid ? 'firstName-error' : null"
+            />
+            @if (firstNameInvalid) {
+              <p id="firstName-error" class="flex min-h-[22px] items-end text-sm text-red-600">First name is required</p>
+            }
+          </div>
+
+          <div class="flex min-w-0 flex-1 flex-col">
+            <label for="lastName" class="h-[27px] text-base font-medium text-[#1f2937]">
+              Last name<span class="text-red-600">*</span>
+            </label>
+            <input
+              id="lastName"
+              type="text"
+              formControlName="lastName"
+              autocomplete="family-name"
+              placeholder="Abdullah"
+              class="h-[46px] w-full rounded-none border bg-white p-2.5 font-mono text-sm text-[#1f2937] outline-none placeholder:text-gray-400"
+              [class]="lastNameInvalid ? 'border-red-600' : 'border-gray-200 focus:border-blue-600'"
+              [attr.aria-invalid]="lastNameInvalid"
+              [attr.aria-describedby]="lastNameInvalid ? 'lastName-error' : null"
+            />
+            @if (lastNameInvalid) {
+              <p id="lastName-error" class="flex min-h-[22px] items-end text-sm text-red-600">Last name is required</p>
+            }
+          </div>
+        </div>
+
+        <!-- Username -->
+        <div class="flex w-full flex-col">
+          <label for="username" class="h-[27px] text-base font-medium text-[#1f2937]">
+            Username<span class="text-red-600">*</span>
+          </label>
+          <input
+            id="username"
+            type="text"
+            formControlName="username"
+            autocomplete="username"
+            placeholder="user123"
+            class="h-[46px] w-full rounded-none border bg-white p-2.5 font-mono text-sm text-[#1f2937] outline-none placeholder:text-gray-400"
+            [class]="usernameInvalid ? 'border-red-600' : 'border-gray-200 focus:border-blue-600'"
+            [attr.aria-invalid]="usernameInvalid"
+            [attr.aria-describedby]="usernameInvalid ? 'username-error' : null"
+          />
+          @if (usernameInvalid) {
+            <p id="username-error" class="flex min-h-[22px] items-end text-sm text-red-600">Username is required</p>
+          }
+        </div>
+
+        <div class="flex w-full flex-col">
+          <label for="phone" class="h-[27px] text-base font-medium text-[#1f2937]">Phone</label>
+          <div
+            class="flex h-[46px] items-center gap-1.5 border bg-white p-2.5"
+            [class]="phoneInvalid ? 'border-red-600' : 'border-gray-200 focus-within:border-blue-600'"
+          >
+            <div class="flex shrink-0 items-center">
+              <div class="flex items-center gap-2">
+                <span class="flex h-4 w-[22px] shrink-0 flex-col overflow-hidden" aria-hidden="true">
+                  <span class="flex-1 bg-[#ce1126]"></span>
+                  <span class="flex-1 bg-white"></span>
+                  <span class="flex-1 bg-black"></span>
+                </span>
+                <span class="whitespace-nowrap text-sm font-medium text-[#323639]">EG(+20)</span>
+              </div>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="shrink-0 text-gray-500"
+                aria-hidden="true"
+              >
+                <path d="m7 15 5 5 5-5" />
+                <path d="m7 9 5-5 5 5" />
+              </svg>
+            </div>
+
+            <input
+              id="phone"
+              type="tel"
+              inputmode="numeric"
+              formControlName="phone"
+              autocomplete="tel-national"
+              placeholder="1012345678"
+              class="min-w-0 flex-1 bg-transparent font-mono text-sm text-[#1f2937] outline-none placeholder:text-gray-400"
+              [attr.aria-invalid]="phoneInvalid"
+              [attr.aria-describedby]="phoneInvalid ? 'phone-error' : null"
+            />
+          </div>
+          @if (phoneInvalid) {
+            <p id="phone-error" class="flex min-h-[22px] items-end text-sm text-red-600">Enter a valid 10-digit phone number</p>
+          }
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="flex flex-col items-center pt-6">
+        <button
+          type="submit"
+          class="flex h-[46px] w-full cursor-pointer items-center justify-center gap-2.5 border border-[#155dfc] bg-[#eff6ff] text-sm font-medium text-[#1f2937]"
+        >
+          Next
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+    </form>
+  </section>

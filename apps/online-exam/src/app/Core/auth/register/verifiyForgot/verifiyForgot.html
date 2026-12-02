@@ -1,0 +1,44 @@
+<!-- Right panel (Figma: Panel 720px, Form 452px) -->
+<section class="flex min-h-screen items-center justify-center px-6 py-12">
+  <div class="w-full max-w-[452px]">
+    <a
+      routerLink="/forgotPassword"
+      aria-label="Back"
+      class="flex size-10 items-center justify-center border-[1.5px] border-gray-200 text-gray-800 hover:bg-gray-50"
+    >
+      <lucide-icon name="move-left" [size]="24" />
+    </a>
+  </div>
+
+  <div class="flex w-full max-w-[452px] flex-1 flex-col gap-4">
+    <!-- Header -->
+    <div class="flex flex-col gap-4 pb-6">
+      <h1 class="font-sans text-[30px] font-bold text-gray-800">
+        Password Reset Sent
+      </h1>
+
+      <div class="flex flex-col text-base text-gray-800">
+        <p>We have sent a password reset link to:</p>
+        <p><span class="text-blue-600">{{ email() }}</span>.</p>
+
+        <p class="mt-6">
+          Please check your inbox and follow the instructions to reset your
+          password.
+        </p>
+
+        <p class="mt-6 text-sm text-gray-500">
+          If you don’t see the email within a few minutes, check your spam or
+          junk folder.
+        </p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="flex flex-col gap-9 pt-6">
+      <p class="text-sm font-medium text-gray-500">
+        Don’t have an account?
+        <a routerLink="/registerEmail" class="text-blue-600">Create yours</a>
+      </p>
+    </div>
+  </div>
+</section>

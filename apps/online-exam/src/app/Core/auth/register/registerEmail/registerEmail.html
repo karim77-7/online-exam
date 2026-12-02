@@ -1,0 +1,86 @@
+<!-- Form panel (Figma: Panel/Form) -->
+<section class="flex min-h-screen items-center justify-center px-6 py-12">
+  <form
+    class="flex w-full max-w-[452px] flex-col gap-4"
+    [formGroup]="registerForm"
+    (ngSubmit)="submit()"
+    novalidate
+    [attr.aria-busy]="store.loading()"
+  >
+    @let emailCtrl = registerForm.controls['email']; @let emailInvalid =
+    emailCtrl.invalid && emailCtrl.touched;
+
+    <h1 class="font-sans text-[30px] font-bold text-[#1f2937]">
+      Create Account
+    </h1>
+
+    <!-- Email -->
+    <div class="flex flex-col">
+      <label for="email" class="h-[27px] text-base font-medium text-gray-800"
+        >Email</label
+      >
+      <input
+        pInputText
+        id="email"
+        type="text"
+        formControlName="email"
+        autocomplete="email"
+        placeholder="email@gmail.com"
+        class="h-[46px] w-full rounded-none border bg-white p-2.5 font-mono text-sm text-gray-800 shadow-none placeholder:text-gray-400 focus:outline-none focus:ring-0"
+        [class]="emailInvalid ? 'border-red-600' : 'border-gray-200 focus:border-blue-600'"
+        [attr.aria-invalid]="emailInvalid"
+        [attr.aria-describedby]="emailInvalid ? 'email-error' : null"
+      />
+      @if (emailInvalid) {
+      <p
+        id="email-error"
+        class="flex min-h-[22px] items-end text-sm text-red-600"
+      >
+        @if (emailCtrl.hasError('required')) { Your email is required } @else {
+        Enter a valid email }
+      </p>
+      }
+    </div>
+
+    @if (store.error(); as error) {
+    <div
+      role="alert"
+      class="flex items-center gap-2 border border-red-200 bg-red-50 p-3 text-sm text-red-600"
+    >
+      <lucide-icon name="circle-alert" [size]="18" />
+      <span>{{ error }}</span>
+    </div>
+    }
+
+    <!-- Footer -->
+    <div class="flex flex-col items-center gap-9 pt-6">
+      <button
+        type="submit"
+        [disabled]="store.loading()"
+        class="flex h-[46px] w-full cursor-pointer items-center justify-center gap-2.5 border border-[#155dfc] bg-[#eff6ff] text-sm font-medium text-[#1f2937] disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        @if (store.loading()) {
+        <lucide-icon name="loader-circle" [size]="16" class="animate-spin" />
+        Sending... } @else { Next
+        <svg
+          class="size-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+        }
+      </button>
+
+      <p class="text-sm font-medium text-[#6b7280]">
+        Already have an account?
+        <a routerLink="/login" class="text-[#155dfc]">Login</a>
+      </p>
+    </div>
+  </form>
+</section>
